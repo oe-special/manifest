@@ -59,6 +59,10 @@ OK opens the selected title. Movie/show detail pages start on the Play action;
 Left/Right moves only between the hero actions, Down enters recommendations,
 and Up or Menu enters the header. The home-page Continue Watching hero uses
 the same action navigation while its full-surface link is skipped.
+The profile picker no longer leaves the whole page frame selected. It focuses
+the first visible profile after loading, uses Left/Right between profiles,
+Down for Edit, Up back to the last profile and OK to activate the selected
+entry.
 `hbomax_media_keys.js` treats the Dream Play key as a Play/Pause toggle,
 supports a separate Pause key, 10-second Forward/Rewind and Mute. DreamNextGen
 Volume Up/Down remain unconsumed so the native EGL command socket can route
@@ -68,6 +72,10 @@ state.
 
 The verified portal catalog contains YouTube TV, Netflix, Disney+, Zattoo,
 Prime Video, HBO Max, Paramount+, RTL+, MagentaTV and Pluto TV.
+The generic RCU adapter also provides a software cursor for EGL targets
+without a native hardware cursor. It is activated only by trusted mouse or
+Air-Mouse movement, hides again after seven seconds of inactivity and is
+immediately hidden when remote-control keyboard navigation resumes.
 Only YouTube TV is exposed without Widevine. New services start with the
 generic RCU adapter; Pluto TV retains its dedicated compatibility adapter.
 `plutotv_consent_20260722_r1.js` recognizes Pluto TV's current OneTrust

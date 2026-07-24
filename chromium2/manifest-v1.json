@@ -2,7 +2,7 @@
   "schema": 1,
   "product": "chromium2-web-controls",
   "channel": "stable",
-  "generated_utc": "2026-07-22T18:10:21+00:00",
+  "generated_utc": "2026-07-24T08:00:38+00:00",
   "debug_script": "rcu_debug.js",
   "portals": [
     {
@@ -22,7 +22,8 @@
       "url": "https://www.netflix.com/",
       "mode": "Netflix",
       "requires_cdm": true,
-      "icon": "netflix_FHD.png"
+      "icon": "netflix_FHD.png",
+      "user_agent": "Mozilla/5.0 (X11; CrOS aarch64 13982.88.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.4896.127 Safari/537.36"
     },
     {
       "id": "disney-plus",
@@ -450,8 +451,8 @@
     {
       "name": "hbomax_navigation.js",
       "path": "files/hbomax_navigation.js",
-      "size": 26138,
-      "sha256": "2eb4cb4174bed1151fc451ac2ab2494fbbe7ba21db613b34e1e37c4ca849a957"
+      "size": 30700,
+      "sha256": "b1a6689649b64481845ae6f45bbd41e043d91b4c40fbd8a627d951386bacf355"
     },
     {
       "name": "jquery-3.4.1.min.js",
@@ -468,8 +469,8 @@
     {
       "name": "kb2.js",
       "path": "files/kb2.js",
-      "size": 131611,
-      "sha256": "28c954defa3c89f20831d12655ba595f1469942c91bc5098c5fa59a7c4fc5f3d"
+      "size": 131615,
+      "sha256": "b3aedea4421df315c2c2a4c1c930a7bc841211638c5a56d795c2d8293bad1a6f"
     },
     {
       "name": "magentatv_FHD.png",
@@ -660,8 +661,8 @@
     {
       "name": "rcu_plugin.js",
       "path": "files/rcu_plugin.js",
-      "size": 15106,
-      "sha256": "ae157bdf2ef88bedaa90bb4e0b44aa9bd240350097e9164bf700a09fd4015c48"
+      "size": 17729,
+      "sha256": "df5019ee7caf7a06d6c7479e1670aa9e06ac8c5312b9a2b2c66d418db39e81e3"
     },
     {
       "name": "rtlplus_FHD.png",

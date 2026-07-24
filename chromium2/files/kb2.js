@@ -429,12 +429,12 @@ function kb_portal(e)
 
 }
 
-jQuery('body').on('focus', 'input:not([type=button],[type=checkbox],[type=file],[type=number],[type=radio],[type=submit],[type=reset],[type=color],[type=date],[type=datetime],[type=datetime-local],[type=image],[type=month])', function() {
+jQuery(document).on('focus', 'input:not([type=button],[type=checkbox],[type=file],[type=number],[type=radio],[type=submit],[type=reset],[type=color],[type=date],[type=datetime],[type=datetime-local],[type=image],[type=month])', function() {
     this.addEventListener('keypress', kb_portal);
     console.log("add event listener for input")
 });
 
-jQuery('body').on('blur', 'input:not([type=button],[type=checkbox],[type=file],[type=number],[type=radio],[type=submit],[type=reset],[type=color],[type=date],[type=datetime],[type=datetime-local],[type=image],[type=month])', function(e) {
+jQuery(document).on('blur', 'input:not([type=button],[type=checkbox],[type=file],[type=number],[type=radio],[type=submit],[type=reset],[type=color],[type=date],[type=datetime],[type=datetime-local],[type=image],[type=month])', function(e) {
     this.removeEventListener('keypress', kb_portal);
     let event = document.createEvent("HTMLEvents");
 	event.initEvent('change', true, true);
@@ -442,7 +442,7 @@ jQuery('body').on('blur', 'input:not([type=button],[type=checkbox],[type=file],[
 	console.log("remove event listener for input");
 });
 
-jQuery('body').on('click', 'input:not([type=button],[type=checkbox],[type=file],[type=number],[type=radio],[type=submit],[type=reset],[type=color],[type=date],[type=datetime],[type=datetime-local],[type=image],[type=month])', function() {
+jQuery(document).on('click', 'input:not([type=button],[type=checkbox],[type=file],[type=number],[type=radio],[type=submit],[type=reset],[type=color],[type=date],[type=datetime],[type=datetime-local],[type=image],[type=month])', function() {
     showKeyboard();
     console.log("showKeyboard");
 

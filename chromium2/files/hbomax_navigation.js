@@ -5,6 +5,7 @@
 	var HEADER_FOCUS_CLASS = "chromium-hbomax-header-focus";
 	var CARD_FOCUS_CLASS = "chromium-hbomax-card-focus";
 	var DETAIL_FOCUS_CLASS = "chromium-hbomax-detail-focus";
+	var PROFILE_FOCUS_CLASS = "chromium-hbomax-profile-focus";
 	var TILE_LINK_SELECTOR =
 		'a[class*="StyledTileLink"],a[data-testid*="tile"][href]';
 	var ROW_SELECTOR =
@@ -12,6 +13,7 @@
 	var lastContent = null;
 	var lastCard = null;
 	var lastDetailControl = null;
+	var lastProfileControl = null;
 	var headerMode = false;
 	var loginFocusedControl = null;
 
@@ -787,6 +789,192 @@
 		return !event.repeat && openCard(card);
 	}
 
+	function isProfilePicker() {
+		return (
+			window.location.hostname === "play.hbomax.com" &&
+			window.location.pathname === "/profile-picker"
+		);
+	}
+
+	function profileControls() {
+		return Array.prototype.slice.call(
+			document.querySelectorAll(
+				'[data-testid="edit_avatar_selection_button"],' +
+					'[data-testid="addProfile_button"]'
+			)
+		).filter(visible);
+	}
+
+	function profileEditControl() {
+		var control = document.querySelector('[data-testid="edit_button"]');
+		return visible(control) ? control : null;
+	}
+
+	function selectedProfileControl() {
+		var selected = document.querySelector("." + PROFILE_FOCUS_CLASS);
+		return (
+			selected &&
+			document.documentElement.contains(selected) &&
+			visible(selected) ?
+				selected :
+				null
+		);
+	}
+
+	function clearProfileSelection() {
+		Array.prototype.forEach.call(
+			document.querySelectorAll("." + PROFILE_FOCUS_CLASS),
+			function (control) {
+				control.classList.remove(PROFILE_FOCUS_CLASS);
+			}
+		);
+	}
+
+	function focusProfileControl(control, reason) {
+		if (!control) {
+			return false;
+		}
+		clearHeaderFocus();
+		clearGenericFocus();
+		clearCardSelection();
+		clearDetailSelection();
+		clearProfileSelection();
+		try {
+			control.focus({preventScroll: true});
+		} catch (error) {
+			control.focus();
+		}
+		control.classList.add(PROFILE_FOCUS_CLASS);
+		control.scrollIntoView({
+			block: "center",
+			inline: "nearest"
+		});
+		headerMode = false;
+		lastContent = control;
+		if (profileControls().indexOf(control) >= 0) {
+			lastProfileControl = control;
+		}
+		console.log(
+			"[HBO Max Navigation] profile " +
+				controlLabel(control) +
+				" reason=" +
+				reason
+		);
+		return true;
+	}
+
+	function handleProfileKey(keyCode, event) {
+		if (
+			!isProfilePicker() ||
+			(
+				keyCode !== 13 &&
+				keyCode !== 37 &&
+				keyCode !== 38 &&
+				keyCode !== 39 &&
+				keyCode !== 40
+			)
+		) {
+			return false;
+		}
+
+		var profiles = profileControls();
+		if (!profiles.length) {
+			return false;
+		}
+		var edit = profileEditControl();
+		var control = selectedProfileControl();
+		var active = document.activeElement;
+		if (!control && profiles.indexOf(active) >= 0) {
+			control = active;
+		}
+		if (!control && active === edit) {
+			control = edit;
+		}
+
+		if (keyCode === 37 || keyCode === 39) {
+			if (control === edit || !control) {
+				return focusProfileControl(
+					keyCode === 37 ?
+						profiles[profiles.length - 1] :
+						profiles[0],
+					keyCode === 37 ? "entry-left" : "entry-right"
+				);
+			}
+			var index = profiles.indexOf(control);
+			var targetIndex = Math.max(
+				0,
+				Math.min(
+					profiles.length - 1,
+					index + (keyCode === 37 ? -1 : 1)
+				)
+			);
+			return focusProfileControl(
+				profiles[targetIndex],
+				keyCode === 37 ? "left" : "right"
+			);
+		}
+
+		if (keyCode === 38) {
+			if (control === edit) {
+				return focusProfileControl(
+					(
+						lastProfileControl &&
+						profiles.indexOf(lastProfileControl) >= 0
+					) ?
+						lastProfileControl :
+						profiles[0],
+					"edit-up"
+				);
+			}
+			return focusProfileControl(control || profiles[0], "up");
+		}
+
+		if (keyCode === 40) {
+			return edit ?
+				focusProfileControl(edit, "down-edit") :
+				focusProfileControl(control || profiles[0], "down");
+		}
+
+		if (keyCode === 13 && !event.repeat) {
+			control = control || profiles[0];
+			focusProfileControl(control, "activate");
+			control.click();
+			console.log(
+				"[HBO Max Navigation] profile activate " +
+					controlLabel(control)
+			);
+			return true;
+		}
+		return true;
+	}
+
+	function scheduleProfileFocus() {
+		if (!isProfilePicker()) {
+			return;
+		}
+		var attempts = 0;
+		function retry() {
+			attempts += 1;
+			if (!isProfilePicker()) {
+				return;
+			}
+			var profiles = profileControls();
+			var active = document.activeElement;
+			if (profiles.indexOf(active) >= 0) {
+				return;
+			}
+			if (profiles.length) {
+				focusProfileControl(profiles[0], "initial-profile");
+				return;
+			}
+			if (attempts < 40) {
+				window.setTimeout(retry, 250);
+			}
+		}
+		// Run after the generic RCU adapter has selected the full page.
+		window.setTimeout(retry, 1600);
+	}
+
 	function inputOpen(event) {
 		var target = event && event.target;
 		return !!(
@@ -1036,6 +1224,11 @@
 			return;
 		}
 
+		if (handleProfileKey(keyCode, event)) {
+			consume(event);
+			return;
+		}
+
 		if (
 			keyCode === KEY_MENU ||
 			name === "ContextMenu" ||
@@ -1105,6 +1298,14 @@
 				"outline-offset:4px!important;" +
 				"box-shadow:0 0 0 3px #5b2cff," +
 					"0 0 20px 6px rgba(91,44,255,.9)!important;" +
+			"}" +
+			"." + PROFILE_FOCUS_CLASS + "{" +
+				"position:relative!important;" +
+				"z-index:100!important;" +
+				"outline:5px solid #fff!important;" +
+				"outline-offset:4px!important;" +
+				"box-shadow:0 0 0 3px #5b2cff," +
+					"0 0 20px 6px rgba(91,44,255,.9)!important;" +
 			"}";
 		(document.head || document.documentElement).appendChild(style);
 	}
@@ -1116,6 +1317,7 @@
 	installStyle();
 	window.addEventListener("keydown", handleKey, true);
 	scheduleLoginEmailFocus();
+	scheduleProfileFocus();
 	document.addEventListener("focusin", function (event) {
 		var navigation = navigationRoot();
 		if (
@@ -1128,5 +1330,5 @@
 			clearHeaderFocus();
 		}
 	}, true);
-	console.log("[HBO Max Navigation] installed r7 home-hero-actions");
+	console.log("[HBO Max Navigation] installed r8 profile-picker");
 }());

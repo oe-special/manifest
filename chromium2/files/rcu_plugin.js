@@ -34,9 +34,86 @@
     }
 
     window.__chromiumRcuPlugin = {
-        version: "1.0.5",
-        date: "2026-07-22"
+        version: "1.0.6",
+        date: "2026-07-24"
     };
+
+    var softwareCursor = null;
+    var softwareCursorTimer = null;
+
+    function ensureSoftwareCursor() {
+        if (
+            softwareCursor &&
+            document.documentElement.contains(softwareCursor)
+        ) {
+            return softwareCursor;
+        }
+        softwareCursor = document.createElement("div");
+        softwareCursor.id = "chromium-airmouse-cursor";
+        softwareCursor.setAttribute("aria-hidden", "true");
+        softwareCursor.innerHTML =
+            '<svg viewBox="0 0 28 36" width="28" height="36" ' +
+                'xmlns="http://www.w3.org/2000/svg">' +
+                '<path d="M2 1.5v28l7.3-7.1 5.2 11.4 5.1-2.3-5.2-11.2H25z" ' +
+                    'fill="#fff" stroke="#111" stroke-width="2.2" ' +
+                    'stroke-linejoin="round"/>' +
+            "</svg>";
+        softwareCursor.style.cssText = [
+            "position:fixed",
+            "left:0",
+            "top:0",
+            "width:28px",
+            "height:36px",
+            "display:none",
+            "pointer-events:none",
+            "z-index:2147483647",
+            "filter:drop-shadow(0 1px 2px rgba(0,0,0,.8))",
+            "transform:translate3d(0,0,0)"
+        ].join(";");
+        (document.body || document.documentElement).appendChild(
+            softwareCursor
+        );
+        return softwareCursor;
+    }
+
+    function hideSoftwareCursor() {
+        if (softwareCursor) {
+            softwareCursor.style.display = "none";
+        }
+        if (softwareCursorTimer) {
+            window.clearTimeout(softwareCursorTimer);
+            softwareCursorTimer = null;
+        }
+    }
+
+    function showSoftwareCursor(event) {
+        if (
+            !event.isTrusted ||
+            (
+                event.pointerType &&
+                event.pointerType !== "mouse"
+            ) ||
+            typeof event.clientX !== "number" ||
+            typeof event.clientY !== "number"
+        ) {
+            return;
+        }
+        var cursor = ensureSoftwareCursor();
+        cursor.style.transform =
+            "translate3d(" +
+                Math.round(event.clientX) +
+                "px," +
+                Math.round(event.clientY) +
+                "px,0)";
+        cursor.style.display = "block";
+        if (softwareCursorTimer) {
+            window.clearTimeout(softwareCursorTimer);
+        }
+        softwareCursorTimer = window.setTimeout(
+            hideSoftwareCursor,
+            7000
+        );
+    }
 
     var selector = [
         "a[href]",
@@ -348,6 +425,7 @@
     }
 
     function onKeyDown(event) {
+        hideSoftwareCursor();
         if (
             window.top === window &&
             window.location.hostname === "plus.rtl.de" &&
@@ -406,6 +484,8 @@
     }
 
     document.addEventListener("keydown", onKeyDown, true);
+    window.addEventListener("mousemove", showSoftwareCursor, true);
+    window.addEventListener("pointermove", showSoftwareCursor, true);
     document.addEventListener("focusin", function (event) {
         var previous = document.querySelector(".chromium-rcu-focus");
         if (previous && previous !== event.target) {
@@ -439,5 +519,5 @@
         }
     }, 1200);
 
-    console.log("[Chromium RCU] generic plugin 1.0.5 active on " + location.origin);
+    console.log("[Chromium RCU] generic plugin 1.0.6 active on " + location.origin);
 }());

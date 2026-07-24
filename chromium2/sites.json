@@ -19,7 +19,8 @@
       "url": "https://www.netflix.com/",
       "mode": "Netflix",
       "requires_cdm": true,
-      "icon": "netflix_FHD.png"
+      "icon": "netflix_FHD.png",
+      "user_agent": "Mozilla/5.0 (X11; CrOS aarch64 13982.88.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.4896.127 Safari/537.36"
     },
     {
       "id": "disney-plus",
