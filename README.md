@@ -72,6 +72,11 @@ state.
 
 The verified portal catalog contains YouTube TV, Netflix, Disney+, Zattoo,
 Prime Video, HBO Max, Paramount+, RTL+, MagentaTV and Pluto TV.
+`youtubetv_volume_keys_20260726_r1.js` maps Volume Up/Down directly to
+YouTube TV's active HTML5 media element. The existing Chromium command socket
+continues to control Enigma2 mute and receiver volume; the extra page-volume
+step is needed because YouTube TV's PCM output does not follow every
+platform's DVB mixer gain.
 The generic RCU adapter also provides a software cursor for EGL targets
 without a native hardware cursor. It is activated only by trusted mouse or
 Air-Mouse movement, hides again after seven seconds of inactivity and is

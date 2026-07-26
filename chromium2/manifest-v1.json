@@ -2,7 +2,7 @@
   "schema": 1,
   "product": "chromium2-web-controls",
   "channel": "stable",
-  "generated_utc": "2026-07-24T08:00:38+00:00",
+  "generated_utc": "2026-07-26T20:32:38+00:00",
   "debug_script": "rcu_debug.js",
   "portals": [
     {
@@ -110,12 +110,20 @@
       ]
     },
     {
+      "url": "https://www.youtube.com/tv",
+      "scripts": [
+        "youtubetv_volume_keys_20260726_r1.js"
+      ]
+    },
+    {
       "url": "https://www.netflix.com",
       "scripts": [
         "netflix_plugin.js",
         "jquery-3.4.1.min.js",
         "netflix_media_keys.js",
-        "netflix_games_keys.js"
+        "netflix_games_keys.js",
+        "netflix_language_select.js",
+        "netflix_preview_guard.js"
       ]
     },
     {
@@ -539,6 +547,12 @@
       "sha256": "8d43382ade795265af6913b53071cb4b0cab9eda74a823bdf4810d9a99408fbf"
     },
     {
+      "name": "netflix_language_select.js",
+      "path": "files/netflix_language_select.js",
+      "size": 3276,
+      "sha256": "76200750d2bbd4f6eb84c24dbae665c44304a8fdbd2081e84320d1ecaf85356d"
+    },
+    {
       "name": "netflix_media_keys.js",
       "path": "files/netflix_media_keys.js",
       "size": 3640,
@@ -549,6 +563,12 @@
       "path": "files/netflix_plugin.js",
       "size": 120541,
       "sha256": "6e256a8935c644a488abb887a6febe889bdfd8275a7a62ecd4abd0d9dc35d2a9"
+    },
+    {
+      "name": "netflix_preview_guard.js",
+      "path": "files/netflix_preview_guard.js",
+      "size": 1785,
+      "sha256": "88740f5433caf981656cc077f4a51854669e018be3e3d01e15c1d765d363cb27"
     },
     {
       "name": "oll_plugin.js",
@@ -705,6 +725,12 @@
       "path": "files/youtubetv_FHD.png",
       "size": 3241,
       "sha256": "145a72962d56179242540e90b9565fe627b4e2269a12aaf9a29138d23a4cba7b"
+    },
+    {
+      "name": "youtubetv_volume_keys_20260726_r1.js",
+      "path": "files/youtubetv_volume_keys_20260726_r1.js",
+      "size": 2181,
+      "sha256": "ee0b9a3edc9bdd7bf30c21048ede0bc66656e917b2f475aca727444603b4c937"
     },
     {
       "name": "zattoo_FHD.png",
