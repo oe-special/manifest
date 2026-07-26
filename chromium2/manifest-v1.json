@@ -2,7 +2,7 @@
   "schema": 1,
   "product": "chromium2-web-controls",
   "channel": "stable",
-  "generated_utc": "2026-07-26T20:32:38+00:00",
+  "generated_utc": "2026-07-26T21:09:43+00:00",
   "debug_script": "rcu_debug.js",
   "portals": [
     {
@@ -247,7 +247,8 @@
       "url": "https://www.hbomax.com",
       "scripts": [
         "rcu_plugin.js",
-        "hbomax_navigation.js"
+        "hbomax_navigation.js",
+        "hbomax_media_keys.js"
       ]
     },
     {
@@ -276,7 +277,8 @@
       "url": "https://www.max.com",
       "scripts": [
         "rcu_plugin.js",
-        "hbomax_navigation.js"
+        "hbomax_navigation.js",
+        "hbomax_media_keys.js"
       ]
     },
     {
@@ -453,8 +455,8 @@
     {
       "name": "hbomax_media_keys.js",
       "path": "files/hbomax_media_keys.js",
-      "size": 6075,
-      "sha256": "d88618b010f9fecec75200631be572a0a3e7025afb84471e3e231ff6fddf7322"
+      "size": 6812,
+      "sha256": "79e83203bd617709b5ce9fc0f0bf28afc74702fb5c248e955b377e6276f727b2"
     },
     {
       "name": "hbomax_navigation.js",

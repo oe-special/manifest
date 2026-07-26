@@ -6,6 +6,8 @@
 	var BROWSER_BACK = 0xA6;
 	var BROWSER_STOP = 0xA9;
 	var VOLUME_MUTE = 0xAD;
+	var VOLUME_DOWN = 0xAE;
+	var VOLUME_UP = 0xAF;
 	var MEDIA_TRACK_NEXT = 0xB0;
 	var MEDIA_TRACK_PREVIOUS = 0xB1;
 	var MEDIA_STOP = 0xB2;
@@ -17,6 +19,7 @@
 	var LEGACY_PLAY = 0xFA;
 	var LEGACY_PAUSE = 0x13;
 	var SEEK_SECONDS = 10;
+	var VOLUME_STEP = 0.05;
 
 	function keyName(event) {
 		return event && (event.key || event.code) || "";
@@ -141,6 +144,16 @@
 			target = Math.min(video.duration, target);
 		}
 		video.currentTime = target;
+		return target;
+	}
+
+	function changeVolume(video, offset) {
+		var target = Math.round((video.volume + offset) * 100) / 100;
+		target = Math.max(0, Math.min(1, target));
+		video.volume = target;
+		if (offset > 0 && video.muted) {
+			video.muted = false;
+		}
 		return target;
 	}
 
@@ -269,6 +282,20 @@
 				name
 			);
 			consume(event);
+			return;
+		}
+
+		if (keyCode === VOLUME_DOWN || name === "AudioVolumeDown") {
+			value = changeVolume(video, -VOLUME_STEP);
+			logAction("volume-down", keyCode, name, "volume=" + value);
+			consume(event);
+			return;
+		}
+
+		if (keyCode === VOLUME_UP || name === "AudioVolumeUp") {
+			value = changeVolume(video, VOLUME_STEP);
+			logAction("volume-up", keyCode, name, "volume=" + value);
+			consume(event);
 		}
 	}
 
@@ -277,5 +304,5 @@
 	}
 	window.__chromiumHboMaxMediaKeysInstalled = true;
 	window.addEventListener("keydown", handleKey, true);
-	console.log("[HBO Max Media Keys] installed r3 native-volume");
+	console.log("[HBO Max Media Keys] installed r4 html5-volume");
 }());

@@ -64,9 +64,8 @@ the first visible profile after loading, uses Left/Right between profiles,
 Down for Edit, Up back to the last profile and OK to activate the selected
 entry.
 `hbomax_media_keys.js` treats the Dream Play key as a Play/Pause toggle,
-supports a separate Pause key, 10-second Forward/Rewind and Mute. DreamNextGen
-Volume Up/Down remain unconsumed so the native EGL command socket can route
-them to Enigma2's system volume. Stop and Exit leave the HBO Max SPA player
+supports a separate Pause key, 10-second Forward/Rewind, Mute and direct
+HTML5 Volume Up/Down control. Stop and Exit leave the HBO Max SPA player
 directly through browser history without first changing the media element
 state.
 

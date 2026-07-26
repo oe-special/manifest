@@ -244,7 +244,8 @@
       "url": "https://www.hbomax.com",
       "scripts": [
         "rcu_plugin.js",
-        "hbomax_navigation.js"
+        "hbomax_navigation.js",
+        "hbomax_media_keys.js"
       ]
     },
     {
@@ -273,7 +274,8 @@
       "url": "https://www.max.com",
       "scripts": [
         "rcu_plugin.js",
-        "hbomax_navigation.js"
+        "hbomax_navigation.js",
+        "hbomax_media_keys.js"
       ]
     },
     {
