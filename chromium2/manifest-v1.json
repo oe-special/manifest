@@ -235,7 +235,7 @@
     {
       "url": "https://pluto.tv",
       "scripts": [
-        "plutotv_media_keys_20260722_r4.js",
+        "plutotv_media_keys_20260728_r5.js",
         "plutotv_plugin.js",
         "plutotv_consent_20260722_r1.js",
         "plutotv_account_navigation_20260722_r1.js",
@@ -627,10 +627,10 @@
       "sha256": "33b9bdfeeacc4408a6b52317da07ffb0d3c35ee823d8a088bae272e8631259da"
     },
     {
-      "name": "plutotv_media_keys_20260722_r4.js",
-      "path": "files/plutotv_media_keys_20260722_r4.js",
-      "size": 11534,
-      "sha256": "91f7884a3b5d23bb73120f9feae078c1339fe0a976de8812b5b98b7aaa020fed"
+      "name": "plutotv_media_keys_20260728_r5.js",
+      "path": "files/plutotv_media_keys_20260728_r5.js",
+      "size": 12438,
+      "sha256": "8b4f873246976f70aa6e242527d85ce9b3b81124ea947e252d4a19c5c3394f35"
     },
     {
       "name": "plutotv_navigation_20260722_r7.js",
