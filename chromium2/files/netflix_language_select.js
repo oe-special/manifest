@@ -24,6 +24,23 @@
 			/^language-picker/.test(element.getAttribute("data-uia") || "");
 	}
 
+	function isHeaderLanguageSelect(element) {
+		return isLanguageSelect(element) &&
+			element.getAttribute("data-uia") === "language-picker-header";
+	}
+
+	function getHeaderLoginLink() {
+		return document.querySelector(
+			'a[data-uia="header-login-link"],a[href*="/login"]'
+		);
+	}
+
+	function getHeaderLanguageSelect() {
+		return document.querySelector(
+			'select[data-uia="language-picker-header"]'
+		);
+	}
+
 	function nativeSetValue(select, value) {
 		var descriptor = Object.getOwnPropertyDescriptor(
 			window.HTMLSelectElement.prototype,
@@ -79,15 +96,47 @@
 	}
 
 	document.addEventListener("keydown", function (event) {
+		var target = event.target || document.activeElement;
+		var key = event.keyCode || event.which;
+		var loginLink = target && target.closest ?
+			target.closest('a[data-uia="header-login-link"],a[href*="/login"]') : null;
+
+		if (loginLink) {
+			if (key === 37) {
+				var headerSelect = getHeaderLanguageSelect();
+				if (headerSelect) {
+					headerSelect.focus();
+				}
+			} else if (key === 13) {
+				loginLink.click();
+			} else {
+				return;
+			}
+			event.preventDefault();
+			event.stopImmediatePropagation();
+			return;
+		}
+
 		var select = isLanguageSelect(event.target) ? event.target : document.activeElement;
 		if (!isLanguageSelect(select)) {
 			return;
 		}
 
-		var key = event.keyCode || event.which;
-		if (key === 37 || key === 38) {
+		if (isHeaderLanguageSelect(select) && key === 39) {
+			var headerLogin = getHeaderLoginLink();
+			if (headerLogin) {
+				select.removeAttribute("data-openatv-language-pending");
+				pendingSelect = null;
+				pendingValue = "";
+				headerLogin.focus();
+			}
+		} else if (key === 38) {
 			previewSelection(select, -1);
-		} else if (key === 39 || key === 40) {
+		} else if (key === 40) {
+			previewSelection(select, 1);
+		} else if (key === 37 && !isHeaderLanguageSelect(select)) {
+			previewSelection(select, -1);
+		} else if (key === 39 && !isHeaderLanguageSelect(select)) {
 			previewSelection(select, 1);
 		} else if (key === 13) {
 			confirmSelection(select);

@@ -2,7 +2,7 @@
   "schema": 1,
   "product": "chromium2-web-controls",
   "channel": "stable",
-  "generated_utc": "2026-07-26T21:09:43+00:00",
+  "generated_utc": "2026-08-04T06:42:19+00:00",
   "debug_script": "rcu_debug.js",
   "portals": [
     {
@@ -551,8 +551,8 @@
     {
       "name": "netflix_language_select.js",
       "path": "files/netflix_language_select.js",
-      "size": 3276,
-      "sha256": "76200750d2bbd4f6eb84c24dbae665c44304a8fdbd2081e84320d1ecaf85356d"
+      "size": 4599,
+      "sha256": "7258fcb09e8d6c687a34e17f20c6d7c37b8c4ddab3487122b0fd387c20915cd8"
     },
     {
       "name": "netflix_media_keys.js",
