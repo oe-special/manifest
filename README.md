@@ -70,7 +70,24 @@ directly through browser history without first changing the media element
 state.
 
 The verified portal catalog contains YouTube TV, Netflix, Disney+, Zattoo,
-Prime Video, HBO Max, Paramount+, RTL+, MagentaTV and Pluto TV.
+Prime Video, HBO Max, Paramount+, RTL+, MagentaTV, Pluto TV and RTÉ Player.
+`rte_media_keys_20261224_r2.js` expands RTÉ Player's Shaka video container,
+including its client-side IMA ad layer, to the full viewport and controls the
+video that is actually playing (the ad during ad breaks). It maps Play/Pause, Play, Pause, 10-second seeking, Mute and
+Volume+/Volume- to it, and leaves the player through browser history on
+Stop/Exit, returning to the programme page.
+`rte_navigation_20261224_r2.js` treats RTÉ Player's header, hero and each
+Swiper rail as rows: Left/Right moves within a rail (sliding it as needed),
+Up/Down picks the nearest tile in the adjacent row, Menu toggles the header
+and OK activates the selection. Programme pages start on Play. Other pages
+group their controls into rows by screen position; Up/Down prefers the nearest
+row that horizontally overlaps the selection, so side columns such as the Live
+schedule do not hide the channel selector, and entering the channel selector
+lands on the currently selected channel.
+RTÉ Player support covers on-demand (catch-up) programmes only. Live channels
+under `/player/onnow` do not play on the receiver: the live DASH stream loads
+and its Widevine licence is granted, but Shaka never appends the first live
+video segment on Chromium 92, so the picture stays black.
 `youtubetv_volume_keys_20260726_r1.js` maps Volume Up/Down directly to
 YouTube TV's active HTML5 media element. The existing Chromium command socket
 continues to control Enigma2 mute and receiver volume; the extra page-volume

@@ -94,6 +94,15 @@
       "mode": "Chrome",
       "requires_cdm": true,
       "icon": "plutotv_FHD.png"
+    },
+    {
+      "id": "rte-player",
+      "name": "RTÉ Player",
+      "description": "RTÉ Player (Ireland)",
+      "url": "https://www.rte.ie/player/",
+      "mode": "Chrome",
+      "requires_cdm": true,
+      "icon": "rteplayer_FHD.png"
     }
   ],
   "sites": [
@@ -385,6 +394,17 @@
       "url": "https://www.joyn.de",
       "scripts": [
         "rcu_plugin.js"
+      ]
+    },
+    {
+      "url": "https://www.rte.ie/player",
+      "scripts": [
+        "rte_media_keys_20261224_r2.js",
+        "rte_navigation_20261224_r2.js",
+        "rcu_plugin.js"
+      ],
+      "styles": [
+        "kb.css"
       ]
     }
   ]
