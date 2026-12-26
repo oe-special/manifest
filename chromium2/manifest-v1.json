@@ -2,7 +2,7 @@
   "schema": 1,
   "product": "chromium2-web-controls",
   "channel": "stable",
-  "generated_utc": "2026-08-04T06:42:19+00:00",
+  "generated_utc": "2026-12-24T23:41:16+00:00",
   "debug_script": "rcu_debug.js",
   "portals": [
     {
@@ -97,6 +97,15 @@
       "mode": "Chrome",
       "requires_cdm": true,
       "icon": "plutotv_FHD.png"
+    },
+    {
+      "id": "rte-player",
+      "name": "RTÉ Player",
+      "description": "RTÉ Player (Ireland)",
+      "url": "https://www.rte.ie/player/",
+      "mode": "Chrome",
+      "requires_cdm": true,
+      "icon": "rteplayer_FHD.png"
     }
   ],
   "sites": [
@@ -388,6 +397,17 @@
       "url": "https://www.joyn.de",
       "scripts": [
         "rcu_plugin.js"
+      ]
+    },
+    {
+      "url": "https://www.rte.ie/player",
+      "scripts": [
+        "rte_media_keys_20261224_r2.js",
+        "rte_navigation_20261224_r2.js",
+        "rcu_plugin.js"
+      ],
+      "styles": [
+        "kb.css"
       ]
     }
   ],
@@ -685,6 +705,24 @@
       "path": "files/rcu_plugin.js",
       "size": 17729,
       "sha256": "df5019ee7caf7a06d6c7479e1670aa9e06ac8c5312b9a2b2c66d418db39e81e3"
+    },
+    {
+      "name": "rte_media_keys_20261224_r2.js",
+      "path": "files/rte_media_keys_20261224_r2.js",
+      "size": 9585,
+      "sha256": "f3c71f6b5fdd21c956093302da7a536b807a11e505e6d8c374eb00a203139ee1"
+    },
+    {
+      "name": "rte_navigation_20261224_r2.js",
+      "path": "files/rte_navigation_20261224_r2.js",
+      "size": 12355,
+      "sha256": "8c83be6afde93eb7ef148e24452117c00660661c27c505545e9971e3247cba44"
+    },
+    {
+      "name": "rteplayer_FHD.png",
+      "path": "files/rteplayer_FHD.png",
+      "size": 2297,
+      "sha256": "6e7079f8b67d920b7ce223ffe01b25fabea7df919b8c8599aa221e87f695ca01"
     },
     {
       "name": "rtlplus_FHD.png",
